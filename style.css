@@ -1,0 +1,33 @@
+CREATE DATABASE IF NOT EXISTS le_parisien CHARACTER SET utf8mb4 COLLATE utf8mb4_croatian_ci;
+USE le_parisien;
+
+CREATE TABLE IF NOT EXISTS vijesti (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  datum VARCHAR(32) NOT NULL,
+  naslov VARCHAR(255) NOT NULL,
+  sazetak TEXT NOT NULL,
+  tekst TEXT NOT NULL,
+  slika VARCHAR(255) NOT NULL,
+  kategorija VARCHAR(64) NOT NULL,
+  arhiva TINYINT(1) NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS korisnik (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  ime VARCHAR(32) NOT NULL,
+  prezime VARCHAR(32) NOT NULL,
+  korisnicko_ime VARCHAR(32) NOT NULL UNIQUE,
+  lozinka VARCHAR(255) NOT NULL,
+  razina TINYINT(1) NOT NULL DEFAULT 0
+);
+
+INSERT INTO korisnik (ime, prezime, korisnicko_ime, lozinka, razina) VALUES
+('Admin', 'Korisnik', 'admin', '$2y$12$NYMgxrhDhiiua9lb/7YpWuJOKxclVLs8EtySE2k9n991IhP0NBeKe', 1);
+
+INSERT INTO vijesti (datum,naslov,sazetak,tekst,slika,kategorija,arhiva) VALUES
+('09.05.2019.','«Vos idées pour l’Europe» : et si on supprimait la directive sur les travailleurs détachés ?','Pendant la campagne des élections européennes, Le Parisien reprend les propositions de ses lecteurs.','En Europe, la question des travailleurs détachés revient souvent dans raspravama o pravilima tržišta rada. Dio građana smatra da bi pravila trebala biti jednostavnija i jednaka za sve države članice. Ova tema pokazuje koliko je teško uskladiti nacionalne interese i zajednička pravila Europske unije.','travailleurs.jpg','parisien',0),
+('09.05.2019.','«Vos idées pour l’Europe» : et si on interdisait le glyphosate immédiatement ?','Jedan od prijedloga čitatelja odnosi se na zabranu glifosata i zaštitu okoliša.','Poljoprivreda i zaštita okoliša često su u središtu europskih rasprava. Neki građani traže brže zabrane sredstava koja smatraju opasnima, dok drugi upozoravaju na posljedice za proizvodnju hrane. Zato se odluke uglavnom donose postupno i nakon procjene stručnjaka.','glyphosate.jpg','parisien',0),
+('09.05.2019.','«Vos idées pour l’Europe» : et si on harmonisait les règles fiscales ?','Harmonizacija poreznih pravila u Europskoj uniji jedna je od tema koja izaziva najviše rasprava.','En Europe, les Etats membres disposent de leur propre politique fiscale. Les taux d’imposition varient selon les pays, ce qui peut provoquer une concurrence fiscale entre les Etats. L’idée d’une harmonisation serait de rapprocher progressivement les politiques fiscales. Cela pourrait faciliter poslovanje poduzećima, ali je politički teško jer države žele zadržati dio svoje samostalnosti.','fiscal.jpg','parisien',0),
+('11.05.2019.','À Rouen, des familles relèvent le défi de manger mieux sans dépenser plus','Obitelji pokušavaju promijeniti prehrambene navike bez velikog povećanja troškova.','U Rouenu se nekoliko obitelji uključilo u izazov zdravije prehrane. Cilj je pokazati da se uz planiranje kupnje i kuhanja može jesti kvalitetnije i bez velikog troška. Sudionici su uspoređivali cijene, birali sezonske namirnice i učili kako smanjiti bacanje hrane.','familles.jpg','vivre',0),
+('12.05.2019.','Que faire en cas de démission du syndic ?','Stanari se često pitaju što napraviti ako upravitelj zgrade podnese ostavku.','Kada upravitelj zgrade više ne želi obavljati posao, suvlasnici moraju organizirati sastanak i izabrati novo rješenje. Važno je provjeriti ugovor, rokove i obveze koje još postoje. Dobra komunikacija među stanarima može smanjiti probleme u prijelaznom razdoblju.','syndic.jpg','vivre',0),
+('13.05.2019.','Comment déménager sans se ruiner','Selidba može biti skupa, ali uz dobru organizaciju troškovi se mogu smanjiti.','Prije selidbe dobro je napraviti popis stvari, usporediti cijene prijevoza i na vrijeme nabaviti kutije. Dio namještaja može se prodati ili pokloniti kako bi selidba bila lakša. Ako se sve pripremi nekoliko tjedana ranije, moguće je izbjeći nepotrebne troškove.','demenager.jpg','vivre',0);
